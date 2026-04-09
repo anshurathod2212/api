@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Covid Data</title>
+
+<style>
+body{
+font-family:Arial;
+text-align:center;
+}
+
+#container{
+border:1px solid #ccc;
+width:300px;
+margin:auto;
+padding:20px;
+margin-top:50px;
+}
+</style>
+
+</head>
+<body>
+
+<div id="container"></div>
+
+<script>
+
+fetch("https://api.rootnet.in/covid19-in/stats/latest")
+
+.then((res)=>{
+    return res.json()
+})
+
+.then((data)=>{
+    console.log(data)
+    display(data.data.summary)
+})
+
+.catch((err)=>{
+    console.log(err)
+})
+
+function display(data){
+
+    const container = document.getElementById("container")
+
+    const indian = document.createElement("h3")
+    indian.innerText = "Confirmed Cases Indian: " + data.confirmedCasesIndian
+
+    const foreign = document.createElement("h3")
+    foreign.innerText = "Confirmed Cases Foreign: " + data.confirmedCasesForeign
+
+    const unidentified = document.createElement("h3")
+    unidentified.innerText = "Unidentified Location: " + data.confirmedButLocationUnidentified
+
+    const deaths = document.createElement("h3")
+    deaths.innerText = "Deaths: " + data.deaths
+
+    const discharged = document.createElement("h3")
+    discharged.innerText = "Discharged: " + data.discharged
+
+    const total = document.createElement("h3")
+    total.innerText = "Total Cases: " + data.total
+
+    container.append(indian,foreign,unidentified,deaths,discharged,total)
+}
+
+</script>
+
+</body>
+</html>

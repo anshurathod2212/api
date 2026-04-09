@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+    <script>
+       
+     fetch("https://api.openweathermap.org/data/2.5/weather?q=dhansura&units=metric&appid=4ef2993cb9a790ee8d5eda3b09444e0f").then((res) => {
+            return res.json()
+        }).then((data) => {
+            console.log(data);
+            display(data)
+        })
+    
+        function display(data) {
+            var div = document.createElement("div")
+
+            var name=document.createElement("h1")
+            name.innerHTML=data.name
+
+            var temp=document.createElement("h2")
+            temp.innerHTML=data.main.temp
+
+            
+            var feels_like=document.createElement("h2")
+            feels_like.innerHTML=data.main.feels_like
+
+           
+
+            div.append(name,temp,feels_like);
+            document.body.append(div);
+        }
+    </script>
+</body>
+</html>
